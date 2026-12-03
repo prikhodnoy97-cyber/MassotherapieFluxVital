@@ -110,6 +110,10 @@
   .service-card:hover{ background:var(--ink-3); }
   .service-card h3{ font-size:19px; margin-bottom:12px; letter-spacing:0.01em; }
   .service-card p{ color:var(--paper-dim); font-size:14px; }
+  .service-card{ display:flex; flex-direction:column; }
+  .service-card p{ margin-bottom:18px; }
+  .card-cta{ margin-top:auto; align-self:flex-start; font-size:13px; font-weight:600; text-decoration:none; color:var(--ink); background:var(--ember); padding:9px 18px; border-radius:2px; transition:transform .25s, background .25s; }
+  .card-cta:hover{ background:#B9793E; transform:translateY(-1px); }
   .service-card.reiki{ background:var(--ink-3); }
   .service-card.reiki h3{ color:var(--moss); }
 
@@ -120,6 +124,12 @@
   .price-table td.price{ text-align:right; font-weight:600; }
   .price-table tr.first-visit td{ color:var(--ember); font-size:12px; padding-top:4px; padding-bottom:22px; border-bottom:1px solid var(--line); }
 
+  .news-card{ display:grid; grid-template-columns:minmax(0,520px) 1fr; gap:48px; align-items:center; }
+  .news-card img{ width:100%; height:auto; display:block; border:1px solid var(--line-strong); border-radius:2px; }
+  .news-card h2{ font-size:clamp(28px,4vw,42px); margin-top:14px; line-height:1.15; }
+  .news-card p{ margin-top:16px; color:var(--paper-dim); font-size:15.5px; max-width:460px; }
+  .news-card .btn-primary{ margin-top:26px; }
+  @media (max-width:900px){ .news-card{grid-template-columns:1fr; gap:28px;} }
   .offers-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
   .offer-card{ background:var(--ink); padding:36px 32px; display:flex; flex-direction:column; }
   .offer-card.highlight{ background:var(--ink-3); }
@@ -213,7 +223,7 @@
         <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
         <button id="btn-en" onclick="setLang('en')">EN</button>
       </div>
-      <a class="nav-cta" href="https://www.gorendezvous.com/homepage/142309?companyId=142309" target="_blank" rel="noopener" data-fr>Réserver</a><a class="nav-cta" href="https://www.gorendezvous.com/homepage/142309?companyId=142309" target="_blank" rel="noopener" data-en>Book now</a>
+      <a class="nav-cta" href="#reserver" data-fr>Réserver</a><a class="nav-cta" href="#reserver" data-en>Book now</a>
     </div>
   </nav>
 </header>
@@ -248,6 +258,21 @@
   </div>
 </section>
 
+<section id="nouvelles" style="padding:70px 0;">
+  <div class="wrap">
+    <div class="news-card">
+      <img src="noel-promo.jpg" alt="Offre de Noël — Spanish Relax 90 minutes + Rituel SPA pour les pieds gratuit">
+      <div>
+        <div class="eyebrow" data-fr>Offre de Noël</div><div class="eyebrow" data-en>Christmas offer</div>
+        <h2 data-fr>Offrez un moment de bien-être pour Noël !</h2><h2 data-en>Give the gift of well-being this Christmas!</h2>
+        <p data-fr>Réservez un massage Spanish Relax de 90 minutes et recevez gratuitement un Rituel SPA pour les pieds. Offre valable tout le mois de décembre : réservez en décembre pour un rendez-vous en décembre ou en janvier. Pensez aussi à la carte-cadeau pour un être cher !</p>
+        <p data-en>Book a 90-minute Spanish Relax massage and receive a Foot Spa Ritual for free. Offer valid all December long: book in December for an appointment in December or January. Gift cards are also available for someone you love!</p>
+        <a class="btn-primary" href="#reserver" data-fr>Réserver</a><a class="btn-primary" href="#reserver" data-en>Book now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="wrap"><div class="divider"></div></div>
 
 <section id="espace">
@@ -276,66 +301,79 @@
         <h3>Spanish Relax</h3>
         <p data-fr>Un massage enveloppant aux mouvements longs et fluides, comme une vague qui dénoue le stress accumulé et ramène le corps au calme.</p>
         <p data-en>A flowing, wave-like massage with long enveloping strokes that melts away accumulated stress and returns the body to calm.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Suédois thérapeutique</h3><h3 data-en>Swedish Therapeutic</h3>
         <p data-fr>La technique classique, réinventée avec précision : pressions profondes et ciblées pour dénouer les tensions et relancer la circulation.</p>
         <p data-en>The classic technique, refined with precision — deep, targeted pressure that releases tension and restores circulation.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Tissus profonds</h3><h3 data-en>Deep Tissue</h3>
         <p data-fr>Un travail en profondeur sur les couches musculaires les plus tenaces, pour les corps qui portent leurs tensions depuis longtemps.</p>
         <p data-en>Deep work on the most stubborn muscle layers — for bodies that have carried their tension for far too long.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Pierres chaudes</h3><h3 data-en>Hot Stones</h3>
         <p data-fr>La chaleur des pierres volcaniques pénètre le muscle et invite à un lâcher-prise immédiat, presque hypnotique.</p>
         <p data-en>The warmth of volcanic stones sinks into the muscle, inviting an almost hypnotic, immediate release.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Massage aux ventouses</h3><h3 data-en>Vacuum Massage</h3>
         <p data-fr>Une technique ancestrale par succion douce qui draine, décongestionne et redonne de l'élan à la circulation.</p>
         <p data-en>An ancestral suction technique that drains, decongests, and reignites circulation from within.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Massage du visage</h3><h3 data-en>Face Massage</h3>
         <p data-fr>Des gestes précis qui relâchent la mâchoire, illuminent le teint et apaisent l'esprit en quelques minutes.</p>
         <p data-en>Precise gestures that release the jaw, brighten the complexion, and quiet the mind within minutes.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Aromathérapie</h3><h3 data-en>Aromatherapy</h3>
         <p data-fr>Le toucher thérapeutique rencontre les huiles essentielles pour un voyage sensoriel complet, du corps à la respiration.</p>
         <p data-en>Therapeutic touch meets essential oils for a full sensory journey, from the body to the breath.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Massage crânien</h3><h3 data-en>Head Massage</h3>
         <p data-fr>Un court instant suspendu, concentré sur le cuir chevelu et les tempes, pour évacuer la fatigue mentale.</p>
         <p data-en>A short suspended moment, focused on the scalp and temples, to release mental fatigue.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Acupression ayurvédique</h3><h3 data-en>Ayurvedic Acupressure</h3>
         <p data-fr>Une pression rythmée sur les points d'énergie du corps, héritée d'une tradition millénaire de guérison.</p>
         <p data-en>Rhythmic pressure on the body's energy points, drawn from a millennia-old tradition of healing.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Massage lymphatique</h3><h3 data-en>Lymphatic Massage</h3>
         <p data-fr>Un massage doux et rythmé qui favorise la circulation lymphatique, aide à réduire la sensation de jambes lourdes et procure une agréable sensation de légèreté.</p>
         <p data-en>A gentle, rhythmic massage that supports lymphatic circulation, helps reduce the feeling of heavy legs, and leaves a pleasant sensation of lightness.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card reiki">
         <h3>Reiki Healing Session</h3>
         <p data-fr>Harmonisation du corps énergétique et du corps physique — les mains transmettent une énergie subtile qui rétablit l'équilibre intérieur.</p>
         <p data-en>Harmonization of the energetic and physical body — the hands transmit a subtle energy that restores inner balance.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>Massage pour femmes enceintes</h3><h3 data-en>Prenatal Massage</h3>
         <p data-fr>Un massage doux et sécuritaire, adapté à chaque étape de la grossesse, pour soulager les tensions et apaiser le corps en douceur.</p>
         <p data-en>A gentle, safe massage adapted to every stage of pregnancy, to relieve tension and soothe the body with care.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
       <div class="service-card">
         <h3 data-fr>SPA-rituel pour les pieds</h3><h3 data-en>Foot Spa Ritual</h3>
         <p data-fr>Bain d'herbes, exfoliation, masque nourrissant et massage relaxant — un soin complet qui détend et adoucit les pieds.</p>
         <p data-en>Herbal bath, exfoliation, nourishing mask and relaxing massage — a complete ritual that relaxes and softens tired feet.</p>
+        <a class="card-cta" href="#reserver" data-fr>Réserver</a><a class="card-cta" href="#reserver" data-en>Book now</a>
       </div>
     </div>
   </div>
@@ -552,7 +590,7 @@
   </div>
 </section>
 
-<section class="cta-band">
+<section class="cta-band" id="reserver">
   <div class="wrap">
     <h2><span data-fr>Offrez-vous un moment pour retrouver votre flux.</span><span data-en>Give yourself a moment to find your flow.</span></h2>
     <div style="display:flex; gap:18px; align-items:center; justify-content:center; flex-wrap:wrap;">
